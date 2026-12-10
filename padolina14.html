@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login</title>
+</head>
+<body>
+  <h2>Login</h2>
+
+  <form id="loginForm">
+    <label for="username">Username:</label>
+    <input type="text" id="username"><br><br>
+
+    <label for="password">Password:</label>
+    <input type="password" id="password"><br><br>
+
+    <button type="submit" id="loginBtn">Login</button>
+  </form>
+
+  <p id="errorMsg"></p>
+  <p id="attemptsMsg">Attempts left: 3</p>
+
+  <script>
+    var validUser = "admin";
+    var validPass = "1234";
+    var attemptsLeft = 3;
+
+    var form = document.getElementById("loginForm");
+    var usernameInput = document.getElementById("username");
+    var passwordInput = document.getElementById("password");
+    var loginBtn = document.getElementById("loginBtn");
+    var errorMsg = document.getElementById("errorMsg");
+    var attemptsMsg = document.getElementById("attemptsMsg");
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      if (attemptsLeft <= 0) {
+        return;
+      }
+
+      var user = usernameInput.value;
+      var pass = passwordInput.value;
+
+      if (user === validUser && pass === validPass) {
+        errorMsg.innerText = "Login successful!";
+      } else {
+        attemptsLeft = attemptsLeft - 1;
+        attemptsMsg.innerText = "Attempts left: " + attemptsLeft;
+        errorMsg.innerText = "invalid credential";
+
+        if (attemptsLeft === 0) {
+          loginBtn.disabled = true;
+          errorMsg.innerText = "invalid credential (no attempts left)";
+        }
+      }
+    });
+  </script>
+</body>
+</html> 
